@@ -18,12 +18,9 @@
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
     nur.url = "github:nix-community/NUR";
-
-    vesktop.url = "github:scareyo/vesktop";
-    vesktop.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = inputs@{ self, nixpkgs, home-manager, disko, flake-parts, ghostty, nixvim, nur, vesktop }:
+  outputs = inputs@{ self, nixpkgs, home-manager, disko, flake-parts, ghostty, nixvim, nur }:
     flake-parts.lib.mkFlake { inherit inputs; } {
       flake = {
         homeConfigurations = {

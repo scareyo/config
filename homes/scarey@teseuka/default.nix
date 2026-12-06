@@ -11,6 +11,7 @@
   nixpkgs.config.allowUnfree = true;
 
   home.packages = with pkgs; [
+    chiaki-ng
     claude-code
     kubectl
     kubelogin-oidc
@@ -22,8 +23,19 @@
     runelite
     vintagestory
     vlc
-    
-    inputs.vesktop.packages.x86_64-linux.default
+
+    # TODO: drop once nixpkgs#596428 reaches nixos-unstable
+    (pkgs.callPackage "${pkgs.applyPatches {
+      name = "discord-updater-fix";
+      src = "${inputs.nixpkgs}/pkgs/by-name/di/discord";
+      patches = [
+        (pkgs.fetchpatch {
+          url = "https://github.com/NixOS/nixpkgs/pull/596428.diff";
+          relative = "pkgs/by-name/di/discord";
+          hash = "sha256-TcRjeGVOPQLSeYE4zxAamcyfs/71/4KcmIbvRoD00QY=";
+        })
+      ];
+    }}/package.nix" { })
   ];
 
   scarey.home = {
@@ -45,7 +57,7 @@
         "org.gnome.Nautilus.desktop"
         "firefox.desktop"
         "com.mitchellh.ghostty.desktop"
-        "dev.vencord.Vesktop.desktop"
+        "discord.desktop"
         "steam.desktop"
       ];
     };
